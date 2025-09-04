@@ -4,7 +4,7 @@ $(document).ready(function () {
     processing: true,
     serverSide: true,
     ajax: {
-      url: "api/patients.php",
+      url: "https://dentex.wuaze.com/api/patients.php",
       type: "GET",
       data: { action: "fetchAll" },
       dataType: "json",
@@ -76,7 +76,7 @@ $(document).ready(function () {
   function loadPatientCategories() {
     const categorySelect = $("#categoryId");
     $.ajax({
-      url: "api/patient_categories.php",
+      url: "https://dentex.wuaze.com/api/patient_categories.php",
       type: "GET",
       dataType: "json",
       success: function (categories) {
@@ -159,8 +159,8 @@ $(document).ready(function () {
     e.preventDefault();
     const patientId = $("#patientId").val();
     const url = patientId
-      ? `api/patients.php?id=${patientId}`
-      : "api/patients.php";
+      ? `https://dentex.wuaze.com/api/patients.php?id=${patientId}`
+      : "https://dentex.wuaze.com/api/patients.php";
     const method = patientId ? "PUT" : "POST";
     const formData = $(this)
       .serializeArray()
@@ -199,7 +199,7 @@ $(document).ready(function () {
   $("#patientsTable tbody").on("click", ".edit-btn", function () {
     const patientId = $(this).data("id");
     $.ajax({
-      url: `api/patients.php?id=${patientId}`,
+      url: `https://dentex.wuaze.com/api/patients.php?id=${patientId}`,
       type: "GET",
       data: { action: "fetchOne" },
       dataType: "json",
@@ -232,7 +232,7 @@ $(document).ready(function () {
     const patientId = $(this).data("id");
     if (confirm("Are you sure you want to delete this patient?")) {
       $.ajax({
-        url: `/api/patients.php?id=${patientId}`,
+        url: `https://dentex.wuaze.com/api/patients.php?id=${patientId}`,
         type: "DELETE",
         contentType: "application/json",
         data: JSON.stringify({ action: "delete" }),
